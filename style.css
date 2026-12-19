@@ -1,0 +1,92 @@
+:root{
+  --bg:#0b0d12;
+  --panel:rgba(255,255,255,.04);
+  --line:rgba(255,255,255,.09);
+  --text:#f3f1ec;
+  --muted:#9aa0ad;
+  --gold:#e8c987;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;min-height:100dvh;
+  background:var(--bg);color:var(--text);
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  display:flex;align-items:center;justify-content:center;
+  padding:max(24px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom));
+  overflow-x:hidden;position:relative;
+}
+.glow{position:fixed;border-radius:50%;filter:blur(90px);opacity:.35;pointer-events:none;z-index:0}
+.g1{width:340px;height:340px;background:#3b2a78;top:-120px;left:-100px;animation:float 14s ease-in-out infinite}
+.g2{width:300px;height:300px;background:#7a5a1e;bottom:-110px;right:-90px;animation:float 16s ease-in-out infinite reverse}
+@keyframes float{50%{transform:translate(30px,24px)}}
+
+.card{
+  position:relative;z-index:1;width:100%;max-width:420px;text-align:center;
+  padding:40px 24px 28px;
+  background:var(--panel);border:1px solid var(--line);border-radius:28px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  animation:rise .8s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+
+.avatar{
+  width:96px;height:96px;margin:0 auto 20px;border-radius:50%;
+  padding:3px;background:linear-gradient(135deg,var(--gold),#8a6a2c 50%,var(--gold));
+  box-shadow:0 0 0 6px rgba(232,201,135,.08);
+}
+.avatar span{
+  display:flex;align-items:center;justify-content:center;width:100%;height:100%;
+  border-radius:50%;background:#12151d;color:var(--gold);
+  font-family:Georgia,"Times New Roman",serif;font-size:34px;letter-spacing:2px;
+}
+h1{
+  font-family:Georgia,"Playfair Display","Times New Roman",serif;
+  font-weight:600;font-size:clamp(2rem,8vw,2.5rem);letter-spacing:.5px;line-height:1.1;
+}
+.tag{margin-top:10px;color:var(--muted);font-size:.8rem;letter-spacing:.28em;text-transform:uppercase}
+.rule{width:56px;height:2px;margin:22px auto 26px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+.links{display:flex;flex-direction:column;gap:12px}
+.btn{
+  --c:#fff;
+  position:relative;display:flex;align-items:center;gap:14px;
+  padding:12px 16px 12px 12px;border-radius:16px;text-decoration:none;color:var(--text);
+  background:rgba(255,255,255,.05);border:1px solid var(--line);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,background .25s ease;
+  animation:rise .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.25s + var(--i)*.08s);
+  -webkit-tap-highlight-color:transparent;
+}
+.btn .ico{
+  flex:none;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+  background:var(--bg-ico);color:#fff;transition:transform .25s ease;
+}
+.btn .ico svg{width:24px;height:24px;fill:currentColor}
+.btn .txt{display:flex;flex-direction:column;text-align:left;min-width:0}
+.btn strong{font-size:1.02rem;font-weight:600}
+.btn small{color:var(--muted);font-size:.78rem;margin-top:2px}
+.btn .arrow{margin-left:auto;width:18px;height:18px;color:var(--muted);transition:transform .25s ease,color .25s ease}
+.btn:hover,.btn:focus-visible{transform:translateY(-3px);background:rgba(255,255,255,.08);border-color:var(--c);box-shadow:0 12px 30px -10px var(--c);outline:none}
+.btn:hover .ico,.btn:focus-visible .ico{transform:scale(1.06) rotate(-4deg)}
+.btn:hover .arrow,.btn:focus-visible .arrow{transform:translateX(4px);color:var(--text)}
+.btn:active{transform:translateY(-1px) scale(.99)}
+
+.instagram{--c:#dc2743;--bg-ico:linear-gradient(45deg,#f09433,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888)}
+.whatsapp{--c:#25D366;--bg-ico:#25D366}
+.facebook{--c:#1877F2;--bg-ico:#1877F2}
+.tiktok{--c:#25f4ee;--bg-ico:linear-gradient(135deg,#25f4ee,#000 45%,#fe2c55)}
+.youtube{--c:#FF0000;--bg-ico:#FF0000}
+
+.foot{margin-top:26px;color:#6b7180;font-size:.75rem}
+
+@media (min-width:768px){
+  .card{max-width:460px;padding:48px 32px 32px}
+}
+@media (max-width:360px){
+  .card{padding:32px 16px 22px}
+  .btn small{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
